@@ -1,49 +1,67 @@
 import React from "react";
-import { certification04, foot } from "../assets";
-// ===================== Full Responsiv==================================>
+import { FooterData, Subscribe } from "./FooterData";
+import { Footer1, FooterImag } from "./GetstartedData";
+
 export default function Footer() {
   return (
-    <div className="bg-black text-gray-400">
-      {/* Main Footer Section */}
-      <div className="w-full py-10 px-6 md:px-16">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 md:gap-20">
-          
-          {/* Left Section */}
-          <div className="flex flex-col items-start">
-            <img className="w-10" src={certification04} alt="logo" />
-            <p className="mt-6 text-sm">Reach out on Social Media</p>
-            <img className="w-56 mt-3" src={foot} alt="social media" />
-          </div>
-
-          {/* Right Section */}
-          <div className="flex flex-col sm:flex-row gap-10 sm:gap-20">
-            <ul className="space-y-2 text-sm">
-              <li className="hover:text-white cursor-pointer">Steps to Certification</li>
-              <li className="hover:text-white cursor-pointer">Certificates</li>
-              <li className="hover:text-white cursor-pointer">Pricing</li>
-              <li className="hover:text-white cursor-pointer">Cast your Vote</li>
-            </ul>
-
-            <ul className="space-y-2 text-sm">
-              <li className="hover:text-white cursor-pointer">Contact Us</li>
-              <li className="hover:text-white cursor-pointer">Terms & Conditions</li>
-              <li className="hover:text-white cursor-pointer">Privacy Policy</li>
-              <li className="hover:text-white cursor-pointer">Cast Vote</li>
-              <li className="hover:text-white cursor-pointer">Help Center</li>
-              <li className="hover:text-white cursor-pointer">Blog</li>
-            </ul>
-          </div>
+    <div>
+      <div className="flex justify-between mt-40 text-white p-16  ">
+        {FooterData.map((footer) => {
+          return (
+            <div className="mt-10">
+              <h1 className="font-bold  mb-3">{footer.h1}</h1>
+              <p className="mb-1">{footer.p1}</p>
+              <p className="mb-1">{footer.p2}</p>
+              <p className="mb-1">{footer.p3}</p>
+              <p className="mb-1">{footer.p4}</p>
+              <p className="mb-1">{footer.p5}</p>
+            </div>
+          );
+        })}
+        <div className="w-[350px] bg-black rounded-[10px] p-10">
+          {Subscribe.map((subscribe) => {
+            return (
+              <div>
+                <p className="text-[20px] font-semibold mb-3">
+                  {subscribe.h10}
+                </p>
+                <div className="flex">
+                  <input
+                    className="py-3 flex-grow focus:outline-none px-10 text-black rounded-[5px] mb-5 mt-1"
+                    type="Email"
+                    placeholder="Email address"
+                  />
+                  <button className="bg-sky-700 px-10 h-12 mt-1 -ml-16 hover:bg-sky-950"></button>
+                </div>
+                <p className="text-[14px] text-gray-400">{subscribe.p0}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
+      <div className="flex justify-between  border-t  border-gray-500  p-10">
+        {Footer1.map((footer1) => {
+          return (
+            <div className="">
+              <img src={footer1.imgage} alt="" />
+              <p className="text-[14px] text-gray-400 ">{footer1.p}</p>
+              <ul className="flex gap-16 text-white">
+                <li className=" hover:text-sky-600 cursor-pointer">{footer1.p1}</li>
+                <li className=" hover:text-sky-600 cursor-pointer">{footer1.p2}</li>
+                <li className=" hover:text-sky-600 cursor-pointer">{footer1.p3}</li>
+              </ul>
+            </div>
+          );
+        })}
 
-      {/* Bottom Bar */}
-      <div className="w-full bg-sky-400 py-3 px-4 text-black text-xs md:text-sm">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
-          <p>
-            React Certification <span className="text-[10px]">TM</span> © Powered by{" "}
-            <span className="font-bold">Certificates.dev</span>
-          </p>
-          <p>BitterBrains Inc Certificates.dev</p>
+        <div className="flex gap-5">
+          {FooterImag.map((footerImge) => {
+            return (
+              <div>
+                <img className="hover:bg-gray-700 cursor-pointer rounded-[50px]" src={footerImge.imagee} alt="" />
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
